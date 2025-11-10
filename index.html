@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Quiz: Force & Vectors</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Apply Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom radio button styles for better visual feedback */
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+
+        .quiz-option:hover {
+            background-color: #f0f4ff; /* Light blue on hover */
+            border-color: #a5b4fc; /* Indigo border on hover */
+        }
+
+        /* Style for when the radio button inside is checked */
+        .quiz-option:has(input[type="radio"]:checked) {
+            background-color: #e0e7ff; /* Darker blue when checked */
+            border-color: #6366f1; /* Indigo border when checked */
+            font-weight: 500;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        /* Hide the actual radio button */
+        .quiz-option input[type="radio"] {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900 antialiased">
+
+    <!-- Main Container -->
+    <div class="container mx-auto max-w-4xl px-4 py-8 md:py-12">
+
+        <!-- Header -->
+        <header class="text-center mb-8 md:mb-12">
+            <h1 class="text-3xl md:text-4xl font-bold text-indigo-700">Resultant Force, Scalar, and Vector Quiz</h1>
+            <p class="text-lg text-gray-600 mt-2">Test your knowledge of core physics concepts.</p>
+        </header>
+
+        <!-- Quiz Container -->
+        <div id="quiz-container" class="bg-white p-6 md:p-10 rounded-2xl shadow-xl">
+            <form id="quiz-form" class="space-y-10">
+
+                <!-- Section 1: Knowledge/Fact Checking -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-6">
+                        Q 1-5: Knowledge/Fact Checking (Recall)
+                    </h2>
+                    
+                    <!-- Question 1 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 1:</span> Which of the following is the standard SI unit used to measure force?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q1" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Kilogram (kg)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q1" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Meter per second (m/s)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q1" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Newton (N)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q1" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Joule (J)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 2:</span> What two properties are necessary to fully describe any given force?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q2" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Mass and direction
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q2" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Magnitude and direction
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q2" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Size and time
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q2" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Direction and speed
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 3:</span> In physics, what is a force defined as?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q3" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> The total weight of an object.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q3" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> A quantity with only magnitude.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q3" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> A push or a pull exerted on an object.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q3" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> The rate of change of distance.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 4:</span> If multiple forces act on an object, the single force that represents the combined effect of all the individual forces is called the:</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q4" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Vector quantity
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q4" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Standard unit
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q4" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Magnitude
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q4" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Resultant force (or Net force)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 5:</span> When forces act on an object in the same direction, how is the magnitude of the resultant force calculated?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q5" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Subtract the smaller force from the larger one.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q5" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Use the Pythagorean theorem.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q5" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Add the magnitudes of the forces together.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q5" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> The resultant force is zero.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Scientific Concepts True/False -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-6">
+                        Q 6-10: Scientific Concepts True/False
+                    </h2>
+                    
+                    <!-- Question 6 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 6:</span> Which statement accurately describes the effect of a non-zero resultant force on an object?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q6" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> A non-zero resultant force guarantees the object will remain at rest.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q6" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> A non-zero resultant force causes acceleration, changing the object's speed or direction.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q6" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> A non-zero resultant force means the object continues moving at a constant velocity.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q6" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> A non-zero resultant force only affects the mass of the object.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 7 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 7:</span> How do the sources differentiate between the physical quantities of mass and weight?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q7" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Mass is a vector quantity, while weight is a scalar quantity.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q7" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Mass is defined by magnitude only (scalar), while weight is defined by both magnitude and direction (vector).
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q7" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Mass and weight are both vector quantities.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q7" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Mass and weight are both scalar quantities.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 8 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 8:</span> Which statement correctly links a vector quantity to its representation?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q8" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Vectors are visually represented by dots, showing magnitude only.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q8" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Vectors are visually represented by arrows, where the length shows magnitude and the arrowhead shows direction.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q8" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Scalars are represented by arrows showing direction.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q8" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Vector magnitude is always zero.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 9 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 9:</span> If the resultant force acting on an object is zero, what is the effect on the object's motion?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q9" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> The object must start moving immediately.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q9" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> The object’s motion does not change; if moving, it continues at a constant velocity, or if at rest, it remains at rest.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q9" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> The object will change its direction, but not its speed.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q9" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> The object must slow down (decelerate).
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 10 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 10:</span> According to the sources, why is direction crucial when combining forces?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q10" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Forces are scalar quantities, so direction simplifies the final measurement.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q10" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Forces are vector quantities, meaning their direction must be accounted for, requiring specific mathematical rules beyond simple arithmetic.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q10" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Direction is only important if the forces are perpendicular.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q10" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Direction is only important for mass.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Matching Examples and Explanations -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-6">
+                        Q 11-15: Matching Examples and Explanations
+                    </h2>
+
+                    <!-- Question 11 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 11:</span> Which of the following physical quantities is an example of a scalar quantity?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q11" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Force (N)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q11" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Weight (N, downward)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q11" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Velocity (m/s to the right)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q11" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Length (m)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 12 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 12:</span> Which of the following physical quantities is an example of a vector quantity?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q12" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Time
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q12" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Speed (m/s)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q12" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Temperature
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q12" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Force (N)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 13 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 13:</span> Which scenario describes forces acting in opposite directions, resulting in an unbalanced force?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q13" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Two people pushing a car forward together.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q13" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> A game of tug-of-war where Team A pulls with 10 N and Team B pulls with 8 N.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q13" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> A chair pushing back up on a person with an equal and opposite force.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q13" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> A 4 N force pushing right and a 3 N force pulling down.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 14 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 14:</span> When calculating the resultant force for forces that are perpendicular (at 90°):</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q14" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> The magnitudes are subtracted.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q14" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> The Resultant Force is zero.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q14" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> The Pythagorean theorem is used, treating the forces as the two short sides of a right angle triangle.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q14" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> The forces are simply added together.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 15 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 15:</span> The calculation F<sub>R</sub> = F<sub>1</sub> + F<sub>2</sub> is used when:</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q15" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Forces are balanced.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q15" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> Forces are acting in opposite directions.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q15" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> Forces are perpendicular.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q15" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Forces are acting in the same direction.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: Analytical with Simple Math Problems -->
+                <div>
+                    <h2 class="text-2xl font-semibold text-indigo-600 border-b-2 border-indigo-200 pb-2 mb-6">
+                        Q 16-20: Analytical with Simple Math Problems
+                    </h2>
+
+                    <!-- Question 16 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 16:</span> A person pushes a stalled car with 12 N of force to the right, and a friend helps by pushing with an additional 6 N of force, also to the right. What is the magnitude of the resultant force?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q16" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> 6 N (to the right)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q16" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> 18 N (to the right)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q16" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> 18 N (to the left)
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q16" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> 72 N (to the right)
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 17 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 17:</span> In a game of tug-of-war, Team A pulls right with 10 Newtons, and Team B pulls left with 8 Newtons. What is the magnitude and direction of the resultant force?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q17" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> 18 N to the right
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q17" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> 2 N to the left
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q17" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> 18 N to the left
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q17" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> 2 N to the right
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 18 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 18:</span> An object is subjected to two perpendicular forces: 4 N pulling right and 3 N pulling down. Using the Pythagorean theorem (F<sub>R</sub> = &radic;(F<sub>1</sub><sup>2</sup> + F<sub>2</sub><sup>2</sup>)), what is the magnitude of the resultant force?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q18" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> 7 N
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q18" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> 1 N
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q18" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> 5 N
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q18" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> 25 N
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 19 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 19:</span> A box is being pulled to the right with 15 N of force and simultaneously pulled to the left with 15 N of force. What is the resultant force?</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q19" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> 30 N
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q19" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> 15 N to the right
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q19" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> 0 N
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q19" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> 1 N to the left
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Question 20 -->
+                    <div class="mb-8">
+                        <p class="text-lg font-medium mb-4"><span class="font-bold">Question 20:</span> When two forces act in opposite directions, the final direction of the resultant force will be:</p>
+                        <div class="space-y-3">
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q20" value="A">
+                                <span class="font-bold text-indigo-600 mr-2">A.</span> Perpendicular to the individual forces.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q20" value="B">
+                                <span class="font-bold text-indigo-600 mr-2">B.</span> In the same direction as the smaller force.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q20" value="C">
+                                <span class="font-bold text-indigo-600 mr-2">C.</span> In the same direction as the larger force.
+                            </label>
+                            <label class="quiz-option block p-4 rounded-lg border border-gray-300 cursor-pointer">
+                                <input type="radio" name="q20" value="D">
+                                <span class="font-bold text-indigo-600 mr-2">D.</span> Always zero.
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-10">
+                    <button type="button" id="submit-quiz-btn" class="w-full md:w-auto bg-indigo-600 text-white font-bold text-lg py-4 px-10 rounded-lg shadow-lg hover:bg-indigo-700 transition-all transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-indigo-300">
+                        Grade My Quiz
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Report Container (Initially Hidden) -->
+        <div id="report-container" class="hidden bg-white p-6 md:p-10 rounded-2xl shadow-xl mt-12">
+            <div class="flex flex-col md:flex-row justify-between items-center border-b-2 border-gray-200 pb-4 mb-6">
+                <h2 class="text-3xl font-bold text-indigo-700 mb-4 md:mb-0">Quiz Report</h2>
+                <button type="button" id="try-again-btn" class="w-full md:w-auto bg-gray-600 text-white font-bold py-2 px-6 rounded-lg shadow-md hover:bg-gray-700 transition-all focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    Try Again
+                </button>
+            </div>
+
+            <!-- Score Summary -->
+            <div class="text-center bg-indigo-50 p-6 rounded-lg mb-8">
+                <p class="text-lg text-gray-700">Your final score is:</p>
+                <p id="score-summary" class="text-5xl font-extrabold text-indigo-600 my-2">18 / 20</p>
+                <p id="score-percentage" class="text-2xl font-semibold text-indigo-500">90%</p>
+            </div>
+
+            <!-- Detailed Breakdown -->
+            <h3 class="text-2xl font-semibold text-gray-800 mb-6">Detailed Breakdown</h3>
+            <div id="report-details" class="space-y-6">
+                <!-- Report items will be injected here by JavaScript -->
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- QUIZ DATA ---
+        // Store all correct answers, explanations, and question text for the report.
+        const quizData = {
+            q1: { 
+                question: "Which of the following is the standard SI unit used to measure force?",
+                options: {
+                    A: "Kilogram (kg)",
+                    B: "Meter per second (m/s)",
+                    C: "Newton (N)",
+                    D: "Joule (J)"
+                },
+                answer: "C", 
+                explanation: "The standard SI unit used to measure force is the newton, abbreviated as N." 
+            },
+            q2: { 
+                question: "What two properties are necessary to fully describe any given force?",
+                options: {
+                    A: "Mass and direction",
+                    B: "Magnitude and direction",
+                    C: "Size and time",
+                    D: "Direction and speed"
+                },
+                answer: "B", 
+                explanation: "A force must be described by both its magnitude (size or strength) and its direction." 
+            },
+            q3: { 
+                question: "In physics, what is a force defined as?",
+                options: {
+                    A: "The total weight of an object.",
+                    B: "A quantity with only magnitude.",
+                    C: "A push or a pull exerted on an object.",
+                    D: "The rate of change of distance."
+                },
+                answer: "C", 
+                explanation: "A force is defined in physics as a push or a pull exerted on an object." 
+            },
+            q4: { 
+                question: "If multiple forces act on an object, the single force that represents the combined effect of all the individual forces is called the:",
+                options: {
+                    A: "Vector quantity",
+                    B: "Standard unit",
+                    C: "Magnitude",
+                    D: "Resultant force (or Net force)"
+                },
+                answer: "D", 
+                explanation: "The resultant force (or net force) is the single force that represents the combined effect of all the individual forces acting on an object." 
+            },
+            q5: { 
+                question: "When forces act on an object in the same direction, how is the magnitude of the resultant force calculated?",
+                options: {
+                    A: "Subtract the smaller force from the larger one.",
+                    B: "Use the Pythagorean theorem.",
+                    C: "Add the magnitudes of the forces together.",
+                    D: "The resultant force is zero."
+                },
+                answer: "C", 
+                explanation: "When forces act in the same direction, the rule for calculating the magnitude of the resultant force is to add the magnitudes together (F\u208B = F\u2081 + F\u2082)." 
+            },
+            q6: { 
+                question: "Which statement accurately describes the effect of a non-zero resultant force on an object?",
+                options: {
+                    A: "A non-zero resultant force guarantees the object will remain at rest.",
+                    B: "A non-zero resultant force causes acceleration, changing the object's speed or direction.",
+                    C: "A non-zero resultant force means the object continues moving at a constant velocity.",
+                    D: "A non-zero resultant force only affects the mass of the object."
+                },
+                answer: "B", 
+                explanation: "A non-zero resultant force is an unbalanced force that determines if an object accelerates, decelerates, or changes its direction." 
+            },
+            q7: { 
+                question: "How do the sources differentiate between the physical quantities of mass and weight?",
+                options: {
+                    A: "Mass is a vector quantity, while weight is a scalar quantity.",
+                    B: "Mass is defined by magnitude only (scalar), while weight is defined by both magnitude and direction (vector).",
+                    C: "Mass and weight are both vector quantities.",
+                    D: "Mass and weight are both scalar quantities."
+                },
+                answer: "B", 
+                explanation: "Mass is a scalar quantity, defined only by magnitude, while weight is the force of gravity pulling on an object, making it a vector quantity with both magnitude and a direction (downward)." 
+            },
+            q8: { 
+                question: "Which statement correctly links a vector quantity to its representation?",
+                options: {
+                    A: "Vectors are visually represented by dots, showing magnitude only.",
+                    B: "Vectors are visually represented by arrows, where the length shows magnitude and the arrowhead shows direction.",
+                    C: "Scalars are represented by arrows showing direction.",
+                    D: "Vector magnitude is always zero."
+                },
+                answer: "B", 
+                explanation: "Vectors (like force) are visually represented by arrows, where the length of the arrow represents the magnitude, and the arrowhead indicates the direction." 
+            },
+            q9: { 
+                question: "If the resultant force acting on an object is zero, what is the effect on the object's motion?",
+                options: {
+                    A: "The object must start moving immediately.",
+                    B: "The object’s motion does not change; if moving, it continues at a constant velocity, or if at rest, it remains at rest.",
+                    C: "The object will change its direction, but not its speed.",
+                    D: "The object must slow down (decelerate)."
+                },
+                answer: "B", 
+                explanation: "If the resultant force is zero (balanced forces), there is no change in motion. The object remains at rest, or if already moving, it continues at a constant velocity." 
+            },
+            q10: { 
+                question: "According to the sources, why is direction crucial when combining forces?",
+                options: {
+                    A: "Forces are scalar quantities, so direction simplifies the final measurement.",
+                    B: "Forces are vector quantities, meaning their direction must be accounted for, requiring specific mathematical rules beyond simple arithmetic.",
+                    C: "Direction is only important if the forces are perpendicular.",
+                    D: "Direction is only important for mass."
+                },
+                answer: "B", 
+                explanation: "Direction is crucial because force is a vector quantity; therefore, simple arithmetic cannot be used, and directional rules (like subtraction or the Pythagorean theorem) must be applied to combine them." 
+            },
+            q11: { 
+                question: "Which of the following physical quantities is an example of a scalar quantity?",
+                options: {
+                    A: "Force (N)",
+                    B: "Weight (N, downward)",
+                    C: "Velocity (m/s to the right)",
+                    D: "Length (m)"
+                },
+                answer: "D", 
+                explanation: "A scalar quantity is defined only by its magnitude. Length (m) is a scalar, whereas Force, Weight, and Velocity are examples of vector quantities." 
+            },
+            q12: { 
+                question: "Which of the following physical quantities is an example of a vector quantity?",
+                options: {
+                    A: "Time",
+                    B: "Speed (m/s)",
+                    C: "Temperature",
+                    D: "Force (N)"
+                },
+                answer: "D", 
+                explanation: "A vector quantity requires both magnitude and direction for a complete physical description. Force (N) is a vector." 
+            },
+            q13: { 
+                question: "Which scenario describes forces acting in opposite directions, resulting in an unbalanced force?",
+                options: {
+                    A: "Two people pushing a car forward together.",
+                    B: "A game of tug-of-war where Team A pulls with 10 N and Team B pulls with 8 N.",
+                    C: "A chair pushing back up on a person with an equal and opposite force.",
+                    D: "A 4 N force pushing right and a 3 N force pulling down."
+                },
+                answer: "B", 
+                explanation: "This scenario involves forces pulling in opposite directions (right and left). Since the forces are unequal (10 N and 8 N), they are unbalanced, resulting in a non-zero resultant force." 
+            },
+            q14: { 
+                question: "When calculating the resultant force for forces that are perpendicular (at 90°):",
+                options: {
+                    A: "The magnitudes are subtracted.",
+                    B: "The Resultant Force is zero.",
+                    C: "The Pythagorean theorem is used, treating the forces as the two short sides of a right angle triangle.",
+                    D: "The forces are simply added together."
+                },
+                answer: "C", 
+                explanation: "When two forces act at a 90° angle (perpendicular), the Pythagorean theorem (F\u208B = \u221A(F\u2081\u00B2 + F\u2082\u00B2)) is used to find the magnitude of the resultant force, which acts along the diagonal." 
+            },
+            q15: { 
+                question: "The calculation F\u208B = F\u2081 + F\u2082 is used when:",
+                options: {
+                    A: "Forces are balanced.",
+                    B: "Forces are acting in opposite directions.",
+                    C: "Forces are perpendicular.",
+                    D: "Forces are acting in the same direction."
+                },
+                answer: "D", 
+                explanation: "The formula F\u208B = F\u2081 + F\u2082 is used only when forces are acting in the exact same direction." 
+            },
+            q16: { 
+                question: "A person pushes a stalled car with 12 N of force to the right, and a friend helps by pushing with an additional 6 N of force, also to the right. What is the magnitude of the resultant force?",
+                options: {
+                    A: "6 N (to the right)",
+                    B: "18 N (to the right)",
+                    C: "18 N (to the left)",
+                    D: "72 N (to the right)"
+                },
+                answer: "B", 
+                explanation: "Since the forces are in the same direction (both right), they are added: 12 N + 6 N = 18 N to the right." 
+            },
+            q17: { 
+                question: "In a game of tug-of-war, Team A pulls right with 10 Newtons, and Team B pulls left with 8 Newtons. What is the magnitude and direction of the resultant force?",
+                options: {
+                    A: "18 N to the right",
+                    B: "2 N to the left",
+                    C: "18 N to the left",
+                    D: "2 N to the right"
+                },
+                answer: "D", 
+                explanation: "Since the forces are in opposite directions, you subtract the smaller force from the larger force: 10 N - 8 N = 2 N. The direction is that of the larger force, which is to the right." 
+            },
+            q18: { 
+                question: "An object is subjected to two perpendicular forces: 4 N pulling right and 3 N pulling down. Using the Pythagorean theorem (F\u208B = \u221A(F\u2081\u00B2 + F\u2082\u00B2)), what is the magnitude of the resultant force?",
+                options: {
+                    A: "7 N",
+                    B: "1 N",
+                    C: "5 N",
+                    D: "25 N"
+                },
+                answer: "C", 
+                explanation: "For perpendicular forces, use the Pythagorean theorem: F\u208B = \u221A(4\u00B2 + 3\u00B2) = \u221A(16 + 9) = \u221A(25) = 5 N." 
+            },
+            q19: { 
+                question: "A box is being pulled to the right with 15 N of force and simultaneously pulled to the left with 15 N of force. What is the resultant force?",
+                options: {
+                    A: "30 N",
+                    B: "15 N to the right",
+                    C: "0 N",
+                    D: "1 N to the left"
+                },
+                answer: "C", 
+                explanation: "When forces are equal in magnitude and opposite in direction (balanced forces), they cancel out completely, and the resultant force is 0 N." 
+            },
+            q20: { 
+                question: "When two forces act in opposite directions, the final direction of the resultant force will be:",
+                options: {
+                    A: "Perpendicular to the individual forces.",
+                    B: "In the same direction as the smaller force.",
+                    C: "In the same direction as the larger force.",
+                    D: "Always zero."
+                },
+                answer: "C", 
+                explanation: "When opposite forces are unequal (unbalanced), the resultant force will always act in the same direction as the larger force." 
+            }
+        };
+
+        // --- DOM Elements ---
+        const quizContainer = document.getElementById('quiz-container');
+        const reportContainer = document.getElementById('report-container');
+        const submitBtn = document.getElementById('submit-quiz-btn');
+        const tryAgainBtn = document.getElementById('try-again-btn');
+        const quizForm = document.getElementById('quiz-form');
+        const scoreSummary = document.getElementById('score-summary');
+        const scorePercentage = document.getElementById('score-percentage');
+        const reportDetails = document.getElementById('report-details');
+
+        // --- State ---
+        let userSelections = {};
+
+        // --- Event Listeners ---
+
+        // Wait for the DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // Listen for clicks on the submit button
+            submitBtn.addEventListener('click', showReport);
+
+            // Listen for clicks on the try again button
+            tryAgainBtn.addEventListener('click', resetQuiz);
+
+            // Listen for changes on any radio button
+            quizForm.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', (e) => {
+                    userSelections[e.target.name] = e.target.value;
+                });
+            });
+        });
+
+        // --- Functions ---
+
+        /**
+         * Grades the quiz and displays the report.
+         */
+        function showReport() {
+            let score = 0;
+            let reportHTML = '';
+            const totalQuestions = Object.keys(quizData).length;
+
+            // Loop through each question to grade and build report
+            for (let i = 1; i <= totalQuestions; i++) {
+                const qKey = `q${i}`;
+                const questionData = quizData[qKey];
+                const userAnswer = userSelections[qKey];
+                const correctAnswer = questionData.answer;
+                const isCorrect = userAnswer === correctAnswer;
+
+                if (isCorrect) {
+                    score++;
+                }
+
+                // Generate the HTML for this question's report card
+                reportHTML += `
+                    <div class="p-5 rounded-lg border-2 ${isCorrect ? 'border-green-300 bg-green-50' : 'border-red-300 bg-red-50'}">
+                        <div class="flex justify-between items-center mb-3">
+                            <p class="text-lg font-bold text-gray-900">Question ${i}</p>
+                            <span class="text-sm font-bold px-3 py-1 rounded-full ${isCorrect ? 'bg-green-200 text-green-800' : 'bg-red-200 text-red-800'}">
+                                ${isCorrect ? 'Correct' : 'Incorrect'}
+                            </span>
+                        </div>
+                        <p class="text-md font-medium text-gray-800 mb-3">${questionData.question}</p>
+                        <p class="text-sm text-gray-700">
+                            <strong>Your answer:</strong> 
+                            ${userAnswer ? `(${userAnswer}) ${questionData.options[userAnswer]}` : '<span class="italic text-red-600">No answer selected</span>'}
+                        </p>
+                        <p class="text-sm ${isCorrect ? 'text-gray-700' : 'font-bold text-green-700'}">
+                            <strong>Correct answer:</strong> (${correctAnswer}) ${questionData.options[correctAnswer]}
+                        </p>
+                        
+                        <!-- Explanation -->
+                        <div class="mt-4 p-4 bg-gray-50 border border-gray-200 rounded-md">
+                            <strong class="text-gray-800">Explanation:</strong>
+                            <p class="text-gray-700 text-sm mt-1">${questionData.explanation}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Calculate percentage
+            const percentage = ((score / totalQuestions) * 100).toFixed(0);
+
+            // Update score summary
+            scoreSummary.textContent = `${score} / ${totalQuestions}`;
+            scorePercentage.textContent = `${percentage}%`;
+
+            // Inject the detailed report HTML
+            reportDetails.innerHTML = reportHTML;
+
+            // Show the report and hide the quiz
+            quizContainer.classList.add('hidden');
+            reportContainer.classList.remove('hidden');
+
+            // Scroll to the top of the report
+            window.scrollTo({ top: reportContainer.offsetTop - 20, behavior: 'smooth' });
+        }
+
+        /**
+         * Resets the quiz to its initial state.
+         */
+        function resetQuiz() {
+            // Reset form (clears radio buttons)
+            quizForm.reset();
+
+            // Clear user selections state
+            userSelections = {};
+
+            // Clear the report details
+            reportDetails.innerHTML = '';
+
+            // Show the quiz and hide the report
+            reportContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+
+            // Scroll to the top of the quiz
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+    </script>
+</body>
+</html>
